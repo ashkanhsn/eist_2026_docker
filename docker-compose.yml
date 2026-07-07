@@ -13,7 +13,7 @@ services:
     networks:
       - eist
   db:
-    image: postgres:latest
+    image: postgres:17
     ports:
       - "5432:5432"
     volumes:
