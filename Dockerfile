@@ -1,5 +1,6 @@
 # TODO: Add base image
 FROM openjdk:17-bullseye
+#FROM eclipse-temurin:17
 # TODO: Set workdir
 WORKDIR /app
 # TODO: Copy the compiled jar
