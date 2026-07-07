@@ -3,6 +3,7 @@ package de.tum.in.ase.eist.service;
 import de.tum.in.ase.eist.model.Person;
 import de.tum.in.ase.eist.repository.PersonRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -39,21 +40,39 @@ public class PersonService {
 
     public Person addParent(Person person, Person parent) {
         // TODO: Implement
-        return null;
+        if (person.getParents().size() >= 2) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400));
+        }
+        person.getParents().add(parent);
+        parent.getChildren().add(person);
+
+        return personRepository.save(person);
     }
 
     public Person addChild(Person person, Person child) {
         // TODO: Implement
-        return null;
+        if (child.getParents().size() >= 2) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400));
+        }
+        person.getChildren().add(child);
+        return personRepository.save(person);
     }
 
     public Person removeParent(Person person, Person parent) {
         // TODO: Implement
-        return null;
+        if (person.getParents().size() <= 1) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400));
+        }
+        person.getParents().remove(parent);
+        return personRepository.save(person);
     }
 
     public Person removeChild(Person person, Person child) {
         // TODO: Implement
-        return null;
+        if (child.getParents().size() <= 1) {
+            throw new ResponseStatusException(HttpStatusCode.valueOf(400));
+        }
+        person.getChildren().remove(child);
+        return personRepository.save(person);
     }
 }
