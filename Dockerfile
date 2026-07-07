@@ -9,4 +9,4 @@ COPY start.sh .
 # TODO: Make start.sh executable
 RUN chmod 770 start.sh
 # TODO: Set the start command
-CMD ["./start.sh"]
+CMD ./start.sh
