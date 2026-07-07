@@ -74,4 +74,26 @@ class PersonIntegrationTest {
     }
 
     // TODO: Add more test cases here
+
+    @Test
+    void testAddParent() throws Exception{
+        var child = new Person();
+        child.setFirstName("Mojtaba");
+        child.setLastName("PesareEmamHassan");
+
+        var parent = new Person();
+        parent.setFirstName("Abas");
+        parent.setLastName("Buazar");
+
+        var response = this.mvc.perform(
+                put("/persons/" + child.getId() + "/parents")
+                .content(objectMapper.writeValueAsString(child))
+                .content(objectMapper.writeValueAsString(parent))
+                .contentType("application/json"))
+                .andReturn().getResponse();
+        
+        assertEquals(HttpStatus.OK.value(), response.getStatus());
+        assertEquals(parent, personRepository.findWithParentsById(child.getId()));
+    }
+    
 }
